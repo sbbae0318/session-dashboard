@@ -1,0 +1,17 @@
+name: session-dashboard
+summary: 여러 기계의 OpenCode·Claude Code 세션을 한 화면에서 보는 대시보드
+status: live
+docs: /home/sbbae/project/session-dashboard/README.md
+access:
+  - url: http://192.168.0.2:3097
+    note: 같은 공유기 안
+runtime:
+  kind: docker
+  container: session-dashboard
+  listen: 0.0.0.0:3097
+  compose: /home/sbbae/project/session-dashboard/server/docker-compose.yml
+checks:
+  - container: session-dashboard
+  - listen: 0.0.0.0:3097
+  - http: http://192.168.0.2:3097/
+    expect: 200
