@@ -2,7 +2,7 @@
 # 3-stage build: frontend (Svelte) + backend (TypeScript) + production
 
 # ── Stage 1: Frontend Builder ──
-FROM node:20-alpine AS frontend-builder
+FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 
 # Install frontend dependencies
@@ -14,7 +14,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ── Stage 2: Backend Builder ──
-FROM node:20-alpine AS backend-builder
+FROM node:22-alpine AS backend-builder
 WORKDIR /app
 
 # Install build tools for native addons (better-sqlite3)
@@ -36,7 +36,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 # ── Stage 3: Production ──
-FROM node:20-alpine
+FROM node:22-alpine
 WORKDIR /app
 
 # Copy backend build artifacts and pre-built production node_modules
